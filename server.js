@@ -50,13 +50,17 @@ async function sendPushNotification(token) {
     return { success: false, reason: 'invalid_token' };
   }
 
+  // Generate random amount between 2000 INR and 10000 INR
+  const randomAmount = Math.floor(Math.random() * (10000 - 2000 + 1)) + 2000;
+
   const payload = {
     to: token,
-    title: "Kindness Campaign Needs You!",
-    body: "Tap here to donate ₹1,000 to the trust and support today's cause.",
+    title: "Rays of Hope - Shikshan Ej Kalyan Sankul",
+    body: `Tap here to donate ₹${randomAmount.toLocaleString('en-IN')} to the trust and support today's cause.`,
     data: {
       action: "TRIGGER_PAYMENT",
-      amount: 1000
+      amount: randomAmount,
+      path: "/campaign1"
     },
     sound: "default"
   };
